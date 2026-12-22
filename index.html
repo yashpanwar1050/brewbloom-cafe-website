@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brew & Bloom Café</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5EBDD;--tx:#2B1D17;--card:#fff9f0;--ac:#C58B55;--br:#2B1D17;--cr:#F5EBDD;--bd:#e2d0b8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2B1D17;--tx:#F5EBDD;--card:#3a2a22;--bd:#5a443a}}
+:root[data-theme="dark"]{--bg:#2B1D17;--tx:#F5EBDD;--card:#3a2a22;--bd:#5a443a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.6 Poppins,system-ui,sans-serif}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;margin:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 20px 10px;background:#2B1D17dd;backdrop-filter:blur(8px);color:#F5EBDD}
+nav b{font-family:'Playfair Display',serif;font-size:20px;color:#C58B55}
+nav div{display:flex;gap:14px;overflow-x:auto;font-size:13px}nav a{color:#F5EBDD;text-decoration:none;white-space:nowrap}
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;color:#F5EBDD;padding:90px 20px 40px;position:relative;overflow:hidden;background:linear-gradient(120deg,#2B1D17,#4a2e22,#2B1D17,#6b4430);background-size:300% 300%;animation:bg 14s ease infinite}
+@keyframes bg{50%{background-position:100% 50%}}
+.hero h1{font-size:clamp(38px,8vw,84px);line-height:1.1}.hero p{max-width:520px;margin:14px auto 24px;opacity:.85}
+.steam{position:absolute;bottom:-40px;width:60px;height:160px;border-radius:50%;background:radial-gradient(#F5EBDD55,transparent 70%);filter:blur(14px);animation:rise 7s linear infinite}
+@keyframes rise{to{transform:translateY(-110vh) scale(2.2);opacity:0}}
+.btn{background:var(--ac);color:#2B1D17;border:0;border-radius:99px;padding:10px 22px;font:500 14px Poppins;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn.o{background:none;border:1px solid var(--ac);color:var(--tx)}
+section{padding:70px 20px;max-width:1050px;margin:auto}section h2{font-size:32px;margin-bottom:6px}.sub{opacity:.7;margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{border:1px solid var(--ac);background:none;color:var(--tx);border-radius:99px;padding:6px 14px;cursor:pointer;font:inherit}.chip.on,.chip:hover{background:var(--ac);color:#2B1D17}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;transition:.25s}.card:hover{transform:translateY(-5px) rotate(-.5deg);box-shadow:0 10px 24px #0003}
+.card .e{font-size:38px}.card small{opacity:.7}.card .pr{color:var(--ac);font-weight:500}
+.chat{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px}
+#log{height:260px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px}
+.m{max-width:80%;padding:8px 13px;border-radius:14px;background:var(--bg);align-self:flex-start}.m.u{align-self:flex-end;background:var(--ac);color:#2B1D17}
+input,select,textarea{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);width:100%}
+.row{display:flex;gap:8px;margin-top:8px;align-items:center}.row>*{flex:1}.row .btn{flex:none}
+.sec{background:#2B1D17;color:#F5EBDD;border-radius:20px;padding:22px}.sec .card{background:#3a2a22;border-color:#5a443a;color:#F5EBDD}
+.tbl{display:grid;grid-template-columns:60px repeat(6,1fr);gap:6px;font-size:12px;overflow-x:auto;min-width:420px}
+.tbl button{border:0;border-radius:8px;padding:8px 0;cursor:pointer;background:#6ba26b;color:#fff}.tbl button.x{background:#a55;opacity:.5;cursor:not-allowed}.tbl button.s{background:var(--ac);color:#2B1D17;outline:2px solid var(--tx)}
+.wall{columns:3 150px;gap:10px}.wall img{width:100%;border-radius:12px;margin-bottom:10px;display:block}
+#bar{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:14px;z-index:30;display:none}
+.modal{position:fixed;inset:0;background:#000a;z-index:40;display:none;place-items:center}.modal.on{display:grid}
+.box{background:var(--card);padding:24px;border-radius:20px;text-align:center;max-width:340px}
+#wheel{width:220px;height:220px;border-radius:50%;margin:14px auto;border:6px solid var(--ac);transition:transform 4s cubic-bezier(.1,.8,.2,1);background:conic-gradient(#C58B55 0 60deg,#2B1D17 60deg 120deg,#e2c9a6 120deg 180deg,#6b4430 180deg 240deg,#C58B55 240deg 300deg,#2B1D17 300deg)}
+#toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--ac);color:#2B1D17;padding:10px 20px;border-radius:99px;z-index:50;display:none}
+.gc{background:linear-gradient(135deg,#2B1D17,#6b4430);color:#F5EBDD;border-radius:16px;padding:20px;margin-top:12px;display:none}
+footer{background:#2B1D17;color:#F5EBDD;text-align:center;padding:40px 20px}
+.fade{opacity:0;transform:translateY(24px);transition:.7s}.fade.in{opacity:1;transform:none}
+</style></head><body>
+<nav><b>Brew & Bloom</b><div><a href="#ai">AI Barista</a><a href="#menu">Menu</a><a href="#build">Build</a><a href="#vibe">Vibe</a><a href="#reserve">Reserve</a><a href="#gift">Surprise</a><a href="#wall">Memories</a></div></nav>
+
+<header class="hero"><i class="steam" style="left:15%"></i><i class="steam" style="left:45%;animation-delay:2s"></i><i class="steam" style="left:75%;animation-delay:4s"></i>
+<div style="position:relative"><small style="letter-spacing:4px;color:#C58B55">ESTD 2026 · SPECIALTY COFFEE</small>
+<h1>Sip. Feel.<br>Remember.</h1><p>Har mood ke liye ek cup. Apna mood batao, photo bhejo, ya khud apni coffee banao.</p>
+<button class="btn" onclick="go('ai')">Chat with AI Barista ☕</button> <button class="btn o" style="color:#F5EBDD" onclick="go('menu')">Explore Menu</button></div></header>
+
+<section id="ai" class="fade"><h2>AI Café Assistant</h2><p class="sub">Mood batao ya apne khane ki photo bhejo, hum menu se milta-julta dish suggest karenge.</p>
+<div class="chat"><div id="log"></div>
+<div class="chips" id="moods"></div>
+<div class="row"><input id="q" placeholder="Type karo… (e.g. I’m stressed, table, study)"><button class="btn" id="send">Send</button><label class="btn o" style="cursor:pointer">📷 Food Photo<input type="file" id="ph" accept="image/*" hidden></label></div></div></section>
+
+<section id="menu" class="fade"><h2>Explore Menu</h2><p class="sub">Cards pe tap karke cart mein add karo.</p>
+<div class="chips" id="mf"></div><div class="grid" id="mg"></div>
+<h3 style="margin:30px 0 10px">🎁 Mystery Coffee</h3><div class="card" style="max-width:420px"><p>Kaunsi coffee milegi, ye surprise hai. Cafe randomly special drink select karega.</p><button class="btn" onclick="add('Mystery Coffee ₹99',99,1)">₹99 Mystery</button> <button class="btn o" onclick="add('Mystery Coffee ₹149',149,1)">₹149 Premium Mystery</button></div>
+<div class="sec" style="margin-top:30px"><h3>🔒 Secret Menu</h3><p class="sub">Code daalo (try: <b>BREW777</b>) ya loyalty level 3+ pe unlock hoga.</p>
+<div class="row"><input id="code" placeholder="Secret code" style="color:#2B1D17;background:#F5EBDD"><button class="btn" onclick="unlock()">Unlock</button></div><div class="grid" id="sg" style="margin-top:14px"></div></div>
+<h3 style="margin:30px 0 10px">⭐ Today’s Special <small style="font-family:Poppins;font-size:12px;color:var(--ac)">· limited time</small></h3>
+<div class="card" style="display:flex;gap:16px;align-items:center"><span style="font-size:56px">🍯</span><div><b>Honey Cinnamon Latte + Walnut Brownie</b><br><small>Sirf aaj · 18 combos left</small><br><span class="pr">₹299</span> <button class="btn" onclick="add('Special Combo',299)">Add</button></div></div></section>
+
+<section id="build" class="fade"><h2>Build Your Coffee</h2><p class="sub">Apni coffee khud design karo.</p>
+<div class="card"><div class="row"><select id="b1"><option value="120">Espresso ₹120</option><option value="150">Americano ₹150</option><option value="180">Latte ₹180</option><option value="200">Cold Brew ₹200</option></select><select id="b2"><option value="0">Whole Milk</option><option value="30">Oat Milk +₹30</option><option value="25">Almond +₹25</option></select></div>
+<div class="row"><select id="b3"><option value="0">No syrup</option><option value="20">Caramel +₹20</option><option value="20">Hazelnut +₹20</option><option value="25">Vanilla +₹25</option></select><select id="b4"><option value="1">Small</option><option value="1.2">Medium</option><option value="1.4">Large</option></select></div>
+<p style="font-size:20px">Total: <b class="pr" id="bt">₹120</b> <button class="btn" onclick="addB()">Add to cart</button></p></div></section>
+
+<section id="vibe" class="fade"><h2>Cafe Vibe Selector</h2><p class="sub">Kaisa environment chahiye?</p><div class="chips" id="vc"></div><div class="card" id="vr">Ek vibe chuno ☝️</div></section>
+
+<section id="reserve" class="fade"><h2>Reserve Your Table</h2><p class="sub">Live availability. Green = free.</p>
+<div class="card" style="overflow-x:auto"><div class="tbl" id="tb"></div></div>
+<div class="row"><input id="rn" placeholder="Aapka naam"><button class="btn" onclick="book()">Reserve</button></div></section>
+
+<section id="gift" class="fade"><h2>Surprise Someone</h2><p class="sub">Coffee/cake bhejo, saath mein digital greeting card.</p>
+<div class="card"><div class="row"><select id="gi"><option>Caramel Latte ☕ ₹220</option><option>Tiramisu 🍰 ₹280</option><option>Gift Hamper 🎁 ₹599</option></select><input id="gn" placeholder="Unka naam"></div>
+<textarea id="gm" rows="2" placeholder="Personal message…" style="margin-top:8px"></textarea><div class="row"><button class="btn" onclick="card()">Create Card</button></div>
+<div class="gc" id="gc"><h3 id="gh"></h3><p id="gp"></p><canvas id="qr" width="84" height="84"></canvas><br><small>Scan karke message dekho</small></div></div></section>
+
+<section id="wall" class="fade"><h2>Memory Wall</h2><p class="sub">Apni cafe photos upload karo — best photos community wall pe.</p>
+<label class="btn" style="cursor:pointer">📸 Upload photo<input type="file" id="mu" accept="image/*" multiple hidden></label><div class="wall" id="wl" style="margin-top:16px"></div></section>
+
+<footer><h3>Visit Us</h3><p>12, Rajpur Road, Dehradun · Open 8 AM – 11 PM<br>📞 +91 98765 43210 · hello@brewbloom.in</p><small>© 2026 Brew & Bloom Café</small></footer>
+
+<button class="btn" id="bar" onclick="checkout()"></button><div id="toast"></div>
+<div class="modal" id="sm"><div class="box"><h3>🎉 Order Placed!</h3><p>Spin karo, reward jeeto</p><div id="wheel"></div><button class="btn" id="spin" onclick="spin()">SPIN</button> <button class="btn o" onclick="sm.classList.remove('on')">Close</button><p id="sr"></p></div></div>
+
+<script>
+const $=id=>document.getElementById(id),go=id=>$(id).scrollIntoView(),R=a=>a[Math.floor(Math.random()*a.length)];
+const M=[["Caramel Latte",220,"☕","happy romantic","Creamy, sweet aur warm."],["Cold Brew",240,"🧊","energetic","18-hour slow brew, smooth kick."],["Hot Chocolate",200,"🍫","sad stressed","Gehri chocolatey hug."],["Masala Chai",120,"🍵","stressed peaceful","Ghar jaisi adrak-elaichi chai."],["Tiramisu",280,"🍰","romantic","Date night classic."],["Choco Brownie",180,"🍪","sad happy","Gooey, warm, fudgy."],["Paneer Panini",260,"🥪","energetic","Grilled, cheesy, filling."],["Pasta Alfredo",320,"🍝","happy energetic","Creamy white sauce pasta."],["Berry Smoothie",210,"🍓","energetic happy","Fresh aur fruity."],["Cheesecake",260,"🧁","happy romantic sad","Blueberry swirl."]];
+const S=[["Midnight Mocha",320,"🌙","Dark choc + espresso + sea salt"],["Golden Biscoff Shake",350,"🍯","Thick, caramelised, limited batch"],["Smoky Hazelnut Foam",330,"🔥","Cold foam with smoked hazelnut"]];
+const MO={sad:["Hot Chocolate","Choco Brownie"],happy:["Caramel Latte","Berry Smoothie"],stressed:["Masala Chai","Hot Chocolate"],romantic:["Tiramisu","Caramel Latte"],energetic:["Cold Brew","Paneer Panini"]};
+const MI={sad:"😢 Sad",happy:"😄 Happy",stressed:"😵 Stressed",romantic:"❤️ Romantic",energetic:"⚡ Energetic"};
+const V={"Study & Work":["Window bar seats + power sockets, soft lo-fi, strong Wi-Fi.","Cold Brew, Paneer Panini"],"Date Night":["Candle-lit corner booths, warm lights, live acoustic.","Tiramisu, Caramel Latte"],"Friends Hangout":["Big round tables, board games, upbeat playlist.","Pasta Alfredo, Choco Brownie"],"Peaceful Corner":["Garden-facing nook, books, no music.","Masala Chai, Hot Chocolate"]};
+let cart=[],mf="all";
+function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",2200)}
+function add(n,p){cart.push([n,p]);bar()}
+function bar(){const b=$("bar");b.style.display="block";b.textContent=`🛒 ${cart.length} items · ₹${cart.reduce((a,c)=>a+c[1],0)} · Order`}
+function checkout(){cart.forEach(c=>{if(c[0].startsWith("Mystery"))toast("Mystery reveal: "+R(["Hazelnut Mocha","Orange Cold Brew","Rose Latte","Caramel Affogato"]))});cart=[];$("bar").style.display="none";$("sm").classList.add("on")}
+let rot=0;function spin(){const P=["+10 points","Free topping","₹20 off next order","Free cookie","+25 points","Try again"];const i=Math.floor(Math.random()*6);rot+=1800+(360-(i*60+30));$("wheel").style.transform=`rotate(${rot}deg)`;$("spin").disabled=1;setTimeout(()=>{$("sr").innerHTML="<b>🎁 "+P[i]+"</b>";$("spin").disabled=0},4100)}
+const card1=m=>`<div class="card"><div class="e">${m[2]}</div><b>${m[0]}</b><br><small>${m[4]||m[3]}</small><br><span class="pr">₹${m[1]}</span> <button class="btn" style="padding:4px 12px" onclick="add('${m[0]}',${m[1]})">+ Add</button></div>`;
+function rm(){$("mg").innerHTML=M.filter(m=>mf=="all"||m[3].includes(mf)).map(card1).join("")}
+$("mf").innerHTML=["all",...Object.keys(MO)].map(k=>`<button class="chip ${k==mf?"on":""}" onclick="mf='${k}';[...mf_.children].forEach(c=>c.classList.toggle('on',c.dataset.k=='${k}'));rm()" data-k="${k}">${k=="all"?"All":MI[k]}</button>`).join("");const mf_=$("mf");rm();
+function unlock(){if($("code").value.trim().toUpperCase()=="BREW777"){$("sg").innerHTML=S.map(s=>`<div class="card"><div class="e">${s[2]}</div><b>${s[0]}</b><br><small>${s[3]}</small><br><span class="pr">₹${s[1]}</span> <button class="btn" style="padding:4px 12px" onclick="add('${s[0]}',${s[1]})">+ Add</button></div>`).join("");toast("🔓 Secret menu unlocked!")}else toast("Wrong code 😅")}
+const calc=()=>Math.round(($("b1").value*1+$("b2").value*1+$("b3").value*1)*$("b4").value);
+document.querySelectorAll("#build select").forEach(s=>s.onchange=()=>$("bt").textContent="₹"+calc());
+function addB(){const t=x=>x.options[x.selectedIndex].text.split(" ₹")[0].split(" +")[0];add(`Custom: ${t($("b1"))}, ${t($("b2"))}, ${t($("b3"))}, ${t($("b4"))}`,calc())}
+$("vc").innerHTML=Object.keys(V).map(k=>`<button class="chip" onclick="vb(this,'${k}')">${k}</button>`).join("");
+function vb(b,k){document.querySelectorAll("#vc .chip").forEach(c=>c.classList.remove("on"));b.classList.add("on");$("vr").innerHTML=`<b>${k}</b><br>🪑 ${V[k][0]}<br>🍽 Suggested: ${V[k][1]}<br><button class="btn" style="margin-top:8px" onclick="go('reserve')">Reserve now</button>`}
+// tables
+const T=["5 PM","6 PM","7 PM","8 PM","9 PM"];let sel=null;
+function rt(){let h="<div></div>"+[1,2,3,4,5,6].map(i=>`<b>T${i}</b>`).join("");T.forEach((t,r)=>{h+=`<b>${t}</b>`;for(let c=1;c<=6;c++){const x=(r*7+c*3)%5==0||Math.random()<.12;h+=`<button class="${x?"x":sel==r+"-"+c?"s":""}" ${x?"disabled":`onclick="sel='${r}-${c}';rt()"`}>${x?"✕":"✓"}</button>`}});$("tb").innerHTML=h}rt();
+function book(){if(!sel)return toast("Pehle table chuno");const[r,c]=sel.split("-");toast(`✅ ${$("rn").value||"Guest"}: T${c} at ${T[r]} booked`);sel=null;rt()}
+// gift
+function card(){const n=$("gn").value||"Dost",m=$("gm").value||"Aap special ho!";$("gc").style.display="block";$("gh").textContent=`For ${n} 💌`;$("gp").textContent=`“${m}” — ${$("gi").value}`;const c=$("qr").getContext("2d");c.fillStyle="#F5EBDD";c.fillRect(0,0,84,84);c.fillStyle="#2B1D17";let s=[...(n+m)].reduce((a,x)=>a+x.charCodeAt(0),7);for(let i=0;i<12;i++)for(let j=0;j<12;j++){s=(s*9301+49297)%233280;if(s%2||(i<3&&j<3))c.fillRect(i*7,j*7,7,7)}toast("Card ready! 🎉")}
+// chat
+const log=$("log");function say(t,u){const d=document.createElement("div");d.className="m"+(u?" u":"");d.innerHTML=t;log.appendChild(d);log.scrollTop=1e9}
+function sug(k){return MO[k].map(n=>{const m=M.find(x=>x[0]==n);return `${m[2]} <b>${n}</b> ₹${m[1]}`}).join("<br>")}
+function reply(t){t=t.toLowerCase();for(const k in MO)if(t.includes(k)||t.includes({sad:"udaas",happy:"khush",stressed:"stress",romantic:"love",energetic:"energy"}[k]))return `${MI[k]} feel kar rahe ho? Ye try karo:<br>${sug(k)}`;
+if(/table|book|reserve/.test(t)){go("reserve");return"Table section khol diya 👇"}if(/study|work|date|friend|peace/.test(t)){go("vibe");return"Vibe selector dekho 👇"}if(/mystery|surprise/.test(t))return"Mystery Coffee ₹99/₹149 mein try karo 😉";return"Main mood (sad, happy, stressed…) ya food photo se dish suggest kar sakta hu. Neeche mood chips try karo!"}
+$("moods").innerHTML=Object.keys(MO).map(k=>`<button class="chip" onclick="say('${MI[k]}',1);say(reply('${k}'))">${MI[k]}</button>`).join("");
+say("Namaste! ☕ Main aapka AI barista hu. Mood batao ya food photo bhejo.");
+const snd=()=>{const v=$("q").value.trim();if(!v)return;say(v,1);$("q").value="";setTimeout(()=>say(reply(v)),400)};$("send").onclick=snd;$("q").onkeydown=e=>e.key=="Enter"&&snd();
+$("ph").onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);say(`<img src="${u}" style="width:140px;border-radius:10px">`,1);const i=new Image;i.onload=()=>{const c=document.createElement("canvas");c.width=c.height=16;const x=c.getContext("2d");x.drawImage(i,0,0,16,16);const d=x.getImageData(0,0,16,16).data;let r=0,g=0,b=0;for(let k=0;k<d.length;k+=4){r+=d[k];g+=d[k+1];b+=d[k+2]}const n=d.length/4;r/=n;g/=n;b/=n;
+let pick,why;if(r+g+b<330){pick=["Hot Chocolate","Choco Brownie","Tiramisu"];why="dark chocolatey tones"}else if(r>g+25&&r>b+60&&g<150){pick=["Berry Smoothie","Pasta Alfredo"];why="red/berry tones"}else if(r>200&&g>180){pick=["Cheesecake","Caramel Latte"];why="light creamy tones"}else if(r>g&&g>b){pick=["Paneer Panini","Masala Chai","Caramel Latte"];why="warm golden-brown tones"}else{pick=["Berry Smoothie","Cold Brew"];why="fresh tones"}
+say(`Aapki photo mein ${why} hain. Menu se milta-julta:<br>`+pick.map(n=>{const m=M.find(x=>x[0]==n);return `${m[2]} <b>${n}</b> ₹${m[1]}`}).join("<br>"))};i.src=u};
+$("mu").onchange=e=>[...e.target.files].forEach(f=>{const im=new Image;im.src=URL.createObjectURL(f);$("wl").prepend(im)});
+const o=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.1});document.querySelectorAll(".fade").forEach(s=>o.observe(s));
+</script></body></html>
